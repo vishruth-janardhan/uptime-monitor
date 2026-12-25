@@ -35,15 +35,7 @@ export default function App() {
     setToken(null);
   }
 
-  if (token) return <Dashboard token={token} onLogout={logout} />; {
-    return (
-      <main className="card">
-        <h1>You are logged in</h1>
-        <p>The dashboard comes in the next step.</p>
-        <button onClick={logout}>Log out</button>
-      </main>
-    );
-  }
+  if (token) return <Dashboard token={token} onLogout={logout} />;
 
   return (
     <main className="card">
