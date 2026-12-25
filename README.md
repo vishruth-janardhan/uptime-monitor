@@ -49,3 +49,22 @@ Tested by hand: register, login, blocked access without login, add, view, delete
 
 ## Code0 usage
 See [CODE0_NOTES.md](CODE0_NOTES.md).
+I used Code0 for three activities:
+1. Reviewing the Monitor model, which led to limiting check history.
+2. Reviewing the Dashboard, which led to fixing a stale error message.
+3. Reviewing URL validation and checking its claims against the code.
+
+## Architecture
+- `client/`: React (Vite) login screen and dashboard. It calls `/api` through the Vite proxy.
+- `server/routes/`: Express routes for authentication and monitors.
+- `server/middleware/`: JWT check for protected routes.
+- `server/models/`: Mongoose models for users and monitors.
+- `server/utils/`: URL validation and the background checker, which runs every 60 seconds.
+
+## Known limitations
+- Redirects are not followed, so a 3xx response counts as UP.
+- The DNS lookup when adding a URL has no custom timeout.
+- All URLs are checked at once by one server, which will not scale to many users.
+- The login token is stored in localStorage.
+- No email or other alerts, and no automated tests.
+- Not deployed; it runs locally.
